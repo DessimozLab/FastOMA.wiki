@@ -19,8 +19,16 @@ Exception in thread "main" java.lang.UnsupportedClassVersionError: nextflow/cli/
 	at java.lang.ClassLoader.loadClass(ClassLoader.java:351)
 	at sun.launcher.LauncherHelper.checkAndLoadMain(LauncherHelper.java:621)
 ```
+which is related to java version
+```
+$ java -version
+openjdk version "1.8.0_372"
+OpenJDK Runtime Environment (build 1.8.0_372-b07)
+OpenJDK 64-Bit Server VM (build 25.372-b07, mixed mode)
+```
+Nextflow (and FastOMA) needs version 11.
 
-You can install openjdk  using conda (instead of java). 
+You can install openjdk using conda (openjdk is the free version of java). 
 ```
 conda install conda-forge::openjdk
 ```
@@ -34,7 +42,7 @@ OpenJDK Runtime Environment JBR-11.0.13.7-1751.21-jcef (build 11.0.13+7-b1751.21
 OpenJDK 64-Bit Server VM JBR-11.0.13.7-1751.21-jcef (build 11.0.13+7-b1751.21, mixed mode)
 ```
 
-If it still show you other java version, you probably need to add the path
+If it still shows you the other java previously had been installed on your system, you probably need to add the path
 ```
 JAVA_HOME="/path/to/jdk-17"
 NXF_JAVA_HOME="/path/to/jdk-17"
