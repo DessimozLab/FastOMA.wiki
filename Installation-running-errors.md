@@ -70,3 +70,17 @@ AttributeError: module 'xml.etree.ElementTree' has no attribute 'indent'
 ```
 Probably you are using python 3.8. Try python 3.9!
 
+
+You could install like this
+
+```
+conda create -n fasto python=3.10
+conda activate fasto
+git clone https://github.com/DessimozLab/FastOMA.git
+conda install bioconda::fasttree
+conda install bioconda::mafft
+conda install conda-forge::openjdk
+
+pip install .[report,nextflow] 
+
+```
