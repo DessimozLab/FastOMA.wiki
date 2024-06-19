@@ -54,3 +54,19 @@ or
 ```
 JAVA_CMD="$(which java)"
 ```
+
+## 2) XML
+
+
+```
+Traceback (most recent call last):
+  File " software/miniconda/envs/f4/bin/fastoma-collect-subhogs", line 8, in <module>
+    sys.exit(fastoma_collect_subhogs())
+  File " software/miniconda/envs/f4/lib/python3.8/site-packages/FastOMA/collect_subhogs.py", line 140, in fastoma_collect_subhogs
+    write_hog_orthoxml(conf_collect_subhogs.pickle_folder, conf_collect_subhogs.out, conf_collect_subhogs.gene_id_pickle_file,
+  File " software/miniconda/envs/f4/lib/python3.8/site-packages/FastOMA/collect_subhogs.py", line 194, in write_hog_orthoxml
+    ET.indent(orthoxml_file, space='  ', level=0)
+AttributeError: module 'xml.etree.ElementTree' has no attribute 'indent'
+```
+Probably you are using python 3.8. Try python 3.9!
+
