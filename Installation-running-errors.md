@@ -71,6 +71,26 @@ AttributeError: module 'xml.etree.ElementTree' has no attribute 'indent'
 Probably you are using python 3.8. Try python 3.9!
 
 
+## 3) Numpy issue
+```
+Traceback (most recent call last):
+  File "/work/FAC/FBM/DBC/cdessim2/default/smajidi1/software/miniconda/envs/f39p/bin/omamer", line 8, in <module>
+    sys.exit(main())
+  File "/work/FAC/FBM/DBC/cdessim2/default/smajidi1/software/miniconda/envs/f39p/lib/python3.9/site-packages/omamer/main.py", line 33, in main
+    from tables import PerformanceWarning
+  File "/work/FAC/FBM/DBC/cdessim2/default/smajidi1/software/miniconda/envs/f39p/lib/python3.9/site-packages/tables/__init__.py", line 44, in <module>
+    from .utilsextension import get_hdf5_version as _get_hdf5_version
+  File "tables/utilsextension.pyx", line 1, in init tables.utilsextension
+ValueError: numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject
+```
+
+Install numpy verson `1.20`
+
+
+
+
+
+
 You could install like this
 
 ```
