@@ -84,12 +84,15 @@ Traceback (most recent call last):
 ValueError: numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject
 ```
 
-Install numpy verson `1.20`
+Install numpy version `1.20` using `pip install numpy==1.20`
 
 
 
+To make sure it is solved you can run `omamer -h`
 
 
+
+# Overal
 
 You could install like this
 
