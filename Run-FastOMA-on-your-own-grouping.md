@@ -32,3 +32,5 @@ tr|E3L250|E3L250_PUCGT	HOG:B0811161	0.6180555555555556	0.08359449706661991	0.016
 ```
 
 With that, you should in principle be able to use FastOMA with your own initial root hogs.
+
+If you faced any difficulties, fell free to contact us through GitHub issue. 
