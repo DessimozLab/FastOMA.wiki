@@ -19,7 +19,8 @@ FastOMA benefits from four sub-packages, written in Python.
 ## 1) fastoma-check-input
 ```
 $ fastoma-check-input  -h
-usage: fastoma-check-input [-h] --proteomes PROTEOMES --species-tree SPECIES_TREE --out-tree OUT_TREE [--splice SPLICE] [--hogmap HOGMAP] [--omamer_db OMAMER_DB] [-v]
+usage: fastoma-check-input [-h] --proteomes PROTEOMES --species-tree SPECIES_TREE --out-tree OUT_TREE [--splice SPLICE] [--hogmap HOGMAP]
+                           [--omamer_db OMAMER_DB] [-v]
 
 checking parameters for FastOMA
 
@@ -42,6 +43,8 @@ optional arguments:
 
 ```
  $  fastoma-infer-roothogs  -h
+
+
 usage: fastoma-infer-roothogs [-h] --proteomes PROTEOMES [--splice SPLICE] [--hogmap HOGMAP] --out-rhog-folder OUT_RHOG_FOLDER [-v]
 
 checking parameters for FastOMA
@@ -55,13 +58,14 @@ optional arguments:
   --out-rhog-folder OUT_RHOG_FOLDER
                         Folder where the roothog fasta files are written
   -v                    Increase verbosity to info/debug
-
 ```
+
 
 ## 3)  fastoma-batch-roothogs
 
 ```
 $  fastoma-batch-roothogs  -h
+
 usage: fastoma-batch-roothogs [-h] --input-roothogs INPUT_ROOTHOGS --out-big OUT_BIG --out-rest OUT_REST [-v]
 
 Analyse roothog families and create batches for analysis
@@ -79,8 +83,10 @@ optional arguments:
 
 ```
 $ fastoma-infer-subhogs -h
-usage: fastoma-infer-subhogs [-h] [--logger-level LOGGER_LEVEL] [--version] [--species-tree-checked SPECIES_TREE_CHECKED] [--input-rhog-folder INPUT_RHOG_FOLDER]
-                             [--parallel | --no-parallel] [--fragment-detection | --no-fragment-detection] [--low-so-detection | --no-low-so-detection]
+
+usage: fastoma-infer-subhogs [-h] [--logger-level LOGGER_LEVEL] [--version] [--species-tree-checked SPECIES_TREE_CHECKED]
+                             [--input-rhog-folder INPUT_RHOG_FOLDER] [--parallel | --no-parallel] [--fragment-detection | --no-fragment-detection]
+                             [--low-so-detection | --no-low-so-detection]
 
 This is FastOMA
 
@@ -98,9 +104,11 @@ optional arguments:
 ## 5) fastoma-collect-subhogs
 
 ```
+$ fastoma-collect-subhogs -h
 
-usage: fastoma-collect-subhogs [-h] --pickle-folder PICKLE_FOLDER --roothogs-folder ROOTHOGS_FOLDER --gene-id-pickle-file GENE_ID_PICKLE_FILE [--out OUT] [-v]
-                               [--roothog-tsv ROOTHOG_TSV] [--marker-groups-fasta MARKER_GROUPS_FASTA] [--id-transform {UniProt,noop}]
+usage: fastoma-collect-subhogs [-h] --pickle-folder PICKLE_FOLDER --roothogs-folder ROOTHOGS_FOLDER --gene-id-pickle-file GENE_ID_PICKLE_FILE
+                               [--out OUT] [-v] [--roothog-tsv ROOTHOG_TSV] [--marker-groups-fasta MARKER_GROUPS_FASTA] --species-tree SPECIES_TREE
+                               [--id-transform {UniProt,noop}]
 
 collecting all computed HOGs and combine into a single orthoxml
 
@@ -115,11 +123,16 @@ optional arguments:
   --out OUT             output filename in orthoxml
   -v
   --roothog-tsv ROOTHOG_TSV
-                        If specified, a tsv file with the given path will be produced containing the roothog asignments as TSV file.
+                        If specified, a tsv file with the given path will be produced containing the roothog assignments as TSV file. In addition, a
+                        folder named RootHOGsFasta will be generatedwith one fasta file per inferred RootHOG.
   --marker-groups-fasta MARKER_GROUPS_FASTA
-                        If specified, a folder named OrthologousFasta and a TSV file with the name provided in this argument will be generated that contains single copy groups, i.e.
-                        groups which have at most one gene per species. Useful as phylogenetic marker genes to reconstruct species trees.
+                        If specified, a folder named OrthologousFasta and a TSV file with the name provided in this argument will be generated that
+                        contains single copy groups, i.e. groups which have at most one gene per species. Useful as phylogenetic marker genes to
+                        reconstruct species trees.
+  --species-tree SPECIES_TREE
+                        Path to the species tree used to infer the hogs
   --id-transform {UniProt,noop}
-                        ID transformer from fasta files to orthoxml / OrthologGroup protein IDs. By default, no transformation will be done. Existing values are: noop: No
-                        transformation - entire ID of fasta header UniProt: '>sp|P68250|1433B_BOVIN' --> P68250
+                        ID transformer from fasta files to orthoxml / OrthologGroup protein IDs. By default, no transformation will be done. Existing
+                        values are: noop: No transformation - entire ID of fasta header UniProt: '>sp|P68250|1433B_BOVIN' --> P68250
+
 ```
