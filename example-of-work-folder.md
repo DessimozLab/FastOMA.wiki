@@ -86,8 +86,12 @@ nxf_sleep() {
   sleep $1 2>/dev/null || sleep 1;
 }
 ```
-The file `.command.run` shows the real slurm job note this part `#SBATCH -J nf-hog_rest_(25)`.
 
+# Note
+
+The file `.command.run` (shown above) includes the slurm job script that were executed by nextflow. Note this part `#SBATCH -J nf-hog_rest_(25)`. 
+
+You can use `sacct` to print all the submitted jobs (e.g. during past 2 days):
 
 ```
 $sacct --format=jobid%-15,jobname%40,partition%5octres%40,cputime,totalcpu,maxrss,submit,state%15,exitcode,elapsed --starttime now-2days
@@ -101,7 +105,7 @@ $sacct --format=jobid%-15,jobname%40,partition%5octres%40,cputime,totalcpu,maxrs
 45302817.batch                                     batch         00:01:16  00:28.145      1336K 2024-07-10T04:20:12       COMPLETED      0:0   00:00:19 
 
 ```
-you can grep the `nf-hog_rest_(25)` on sacct output to see its curnagle id, then do seff on it
+you can grep the job name `nf-hog_rest_(25)` on sacct output, to see its job id (which is 45302816), then run seff on the job id as below
 ```
  $ seff  45302816
 Job ID: 45302816
