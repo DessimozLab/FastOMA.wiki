@@ -93,3 +93,22 @@
 
 
 ```
+
+## example output
+```
+
+[9f/d2144c] check_input (1)                | 1 of 1 :heavy_check_mark:
+[b1/bd3de4] omamer_run (WHEAT.fa)          | 20 of 20 :heavy_check_mark:
+[1b/cdad85] infer_roothogs (1)             | 1 of 1 :heavy_check_mark:
+[02/013835] batch_roothogs (1)             | 1 of 1 :heavy_check_mark:
+[cd/612046] hog_big (26)                   | 31 of 31 :heavy_check_mark:
+[63/8a10e0] hog_rest (165)                 | 175 of 175 :heavy_check_mark:
+[0e/0410b3] collect_subhogs (1)            | 1 of 1 :heavy_check_mark:
+[d5/ab0b4b] ext…ise_ortholog_relations (1) | 1 of 1 :heavy_check_mark:
+[e8/4b4628] fastoma_report (1)             | 1 of 1 :heavy_check_mark:
+```
+
+
+## Dependency graph of FastOMA pipeline
+<img width="1048" alt="DAG_fastOMA" src="https://github.com/user-attachments/assets/fae179e5-95d5-4f06-a4ad-fc5b21375efe">
+
