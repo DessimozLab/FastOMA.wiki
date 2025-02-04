@@ -1,6 +1,29 @@
+You can check the output of each step in fastoma in the work folder. 
+
+
+
+```
+find . -name .command.sh  | xargs grep "fastoma-infer-roothogs"
+```
+This gives you the folder were step `fastoma-infer-roothogs` was run. Note that there might be a few of them due to retries of limited time/memory, you can use the most recent ones.
+
+These are different steps of FastOMA:
+```
+fastoma-check-input
+fastoma-batch-roothogs
+fastoma-infer-subhogs
+fastoma-infer-subhogs
+fastoma-collect-subhogs
+fastoma-helper 
+papermill
+```
+
+
+The output folder structure:
+
 ```
 $ ls .
-in_folder  out_folder  run_qfo3  slurm-45302634.out  work
+in_folder  out_folder  run_fastoma.sh  slurm-45302634.out  work
 $ ls work/65/04e6df512e4b54eda611677fa00440
 pickle_hogs  species_tree_checked.nwk
 ```
