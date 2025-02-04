@@ -7,6 +7,4 @@ Welcome to the FastOMA wiki!
 
 - [Different sub-packages](https://github.com/DessimozLab/FastOMA/wiki/FastOMA-Subpackages)
 
-
-
-.!
+See the rest from the left menu!
