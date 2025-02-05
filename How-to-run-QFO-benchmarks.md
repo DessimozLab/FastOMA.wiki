@@ -17,3 +17,9 @@ module load singularityce
 id="case"
 NXF_VER=21.10.6 nextflow run main.nf -profile singularity --results_dir out_${id} --goldstandard_dir reference_data/2020 --event_year 2020  --participant_id ${id} --input ${id}.orthoxml
 ```
+
+
+Alternatively, you can create submit your orthoxml or orthologous pairs to the QFO website at  https://orthology.benchmarkservice.org/proxy/   or 
+https://openebench.bsc.es/vre/tools/QfO_2020/input.php?op=0
+
+
