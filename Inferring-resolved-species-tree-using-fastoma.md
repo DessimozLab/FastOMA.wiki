@@ -1,3 +1,5 @@
+Consider a scenario that NCBI tree was used with FastOMA. Since such tree is not resolved (binary), we can use gene markers (Orthologous Groups) found with FastOMA to infer a high quality species tree. 
+
 This is based on the F1000 paper [here]() and mostly codes from [here](https://github.com/DessimozLab/f1000_PhylogeneticTree). Updated codes are available in [here](https://gist.github.com/sinamajidian/39f71fe3733f55ead4147a8f315aa1bc). 
 
 ## step1: run fastoma
@@ -6,6 +8,9 @@ After running FasTOMA,  you should see a folder `OrthologousGroupsFasta` in the 
 ## step2: multiple sequence alignment
 
 Usually there many small OrthologousGroups (OGs), using the code `filter_groups_fastoma_v2.py` from [here](https://gist.github.com/sinamajidian/39f71fe3733f55ead4147a8f315aa1bc) we can filter and select big ones (with more species). 
+
+You need to change `min_species=50` in the following bash script, the goal is to have >100 or >1000 gene markers in the output  folder `OrthologousGroupFasta_gt*`. One suggestion is to use `0.8*proteomes`. 
+
 ```
 cp -r ../out/OrthologousGroupsFasta .
 cd OrthologousGroupsFasta
