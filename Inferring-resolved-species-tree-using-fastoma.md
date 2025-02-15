@@ -52,3 +52,4 @@ trimal -in  concat.fasta -out concat_gappyout.fasta -gappyout
 thread=48
 iqtree  -T ${thread}  -s concat_gappyout.fasta -bb 1000 #  -m LG+I+G 
 ```
+
