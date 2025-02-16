@@ -60,6 +60,9 @@ Output
 
 ```
  $ top -n 1  -u smajidi1   | grep mafft
- 1378787 smajidi1  20   0    5752   3456   2688 S   4.8   0.0   0:00.01 /bin/bash miniconda/bin/mafft --auto --randomseed 1234 --amino --anysymbol --thread -1 /tmp/tmppu0lhz50/sequences.fa                     
+ 1378787 smajidi1  20   0    5752   3456   2688 S   4.8   0.0   0:00.01 
+/bin/bash miniconda/bin/mafft
+ --auto --randomseed 1234 --amino --anysymbol --thread -1 
+/tmp/tmppu0lhz50/sequences.fa                     
 
 ```
