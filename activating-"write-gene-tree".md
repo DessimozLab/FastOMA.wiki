@@ -55,3 +55,11 @@ Output
 
 <img width="400" alt="Screenshot 2024-07-31 at 3 04 29 PM" src="https://github.com/user-attachments/assets/ccef61f3-1e01-4f52-92b0-73fb81443298">
 
+
+## how we run mafft
+
+```
+ $ top -n 1  -u smajidi1   | grep mafft
+ 1378787 smajidi1  20   0    5752   3456   2688 S   4.8   0.0   0:00.01 /bin/bash miniconda/bin/mafft --auto --randomseed 1234 --amino --anysymbol --thread -1 /tmp/tmppu0lhz50/sequences.fa                     
+
+```
