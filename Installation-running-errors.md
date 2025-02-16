@@ -107,3 +107,86 @@ conda install conda-forge::openjdk
 pip install .[report,nextflow] 
 pip install numpy==1.23
 ```
+
+
+
+
+
+## 4) No module named 'pyham' 
+
+We recently provided the conda installation 
+
+```
+conda create -n fastoma
+conda activate fastoma
+conda install bioconda::fastoma
+```
+
+It can takes 10 minutes or more to finish. It works and generates the orthoXML and orthologous pairs. But one limitation is that pyham is not yet on Bioconda. So the report step won't work. A user can install [pyham](https://github.com/DessimozLab/pyham/tree/master) with `pip install pyham`.
+
+```
+$ nextflow run ../FastOMA.nf    --input_folder in_folder/ --output_folder myresult/ --omamer_db in_folder/oma.db 
+ N E X T F L O W   ~  version 24.10.4
+Launching `../FastOMA.nf` [goofy_blackwell] DSL2 - revision: 3b277ba06a
+===========================================
+  FastOMA -- PIPELINE
+===========================================
+ Project : /vast/FastOMA
+ Git info: null - null [null]
+ Cmd line: nextflow run ../FastOMA.nf --input_folder in_folder/ --output_folder myresult/ --omamer_db in_folder/omamer.db
+ Manifest's pipeline version: 0.4dev
+Parameters:
+   input_folder              in_folder/
+   proteome folder           in_folder//proteome
+   species_tree              in_folder//species_tree.nwk
+   splice_folder             in_folder//splice
+   omamer_db                 in_folder/omamer.db
+   hogmap_in                 in_folder//hogmap_in
+   fasta_header_id_transformer    noop
+   filter_method             col-row-threshold
+   filter_gap_ratio_row      0.3
+   filter_gap_ratio_col      0.5
+   nr_repr_per_hog           5
+   min_sequence_length       40
+   debug_enabled             false
+   report                    false
+   force_pairwise_ortholog_generation    false
+
+executor >  local (13)
+[53/30413a] process > check_input (1)                         [100%] 1 of 1 ✔
+[49/eae87b] process > omamer_run (CHLTR.fa)                   [100%] 3 of 3 ✔
+[4e/bbecb6] process > infer_roothogs (1)                      [100%] 1 of 1 ✔
+[b3/be3175] process > batch_roothogs (1)                      [100%] 1 of 1 ✔
+[-        ] process > hog_big                                 -
+[5f/32e005] process > hog_rest (1)                            [100%] 1 of 1 ✔
+[5f/322207] process > collect_subhogs (1)                     [100%] 1 of 1 ✔
+[ae/e854f5] process > extract_pairwise_ortholog_relations (1) [100%] 1 of 1 ✔
+[ac/c028ad] process > fastoma_report (1)                      [ 75%] 3 of 4, failed: 3, retries: 3
+[5b/8f77e0] NOTE: Process `fastoma_report (1)` terminated with an error exit status (1) -- Execution is retried (1)
+[d6/1396d8] NOTE: Process `fastoma_report (1)` terminated with an error exit status (1) -- Execution is retried (2)
+[40/185392] NOTE: Process `fastoma_report (1)` terminated with an error exit status (1) -- Execution is retried (3)
+ERROR ~ Error executing process > 'fastoma_report (1)'
+Caused by:
+  Process `fastoma_report (1)` terminated with an error exit status (1)
+Command executed:
+  if ! papermill --version ; then 
+         >&2 echo "papermill dependency not found!"
+         >&2 echo "Ensure you have installed fastoma with the 'report' feature
+  (e.g. pip install fastoma[report])"
+         exit 1
+     fi
+     papermill fastoma_notebook_stat.ipynb               report.ipynb               -p output_folder "./"               -p proteome_folder "proteome"
+     jupyter nbconvert --to html report.ipynb
+
+
+...
+  ModuleNotFoundError                       Traceback (most recent call last)
+  Cell In[21], line 1
+  ----> 1 import pyham       
+        2 import logging
+        3 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)-12s %(levelname)-8s %(message)s")
+  
+  ModuleNotFoundError: No module named 'pyham'
+```
+
+
