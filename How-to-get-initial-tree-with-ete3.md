@@ -27,5 +27,17 @@ for  node in tree.traverse():
     node_tax.append(node.name)
 node_tax.append(tree.name)
 
+taxid2name = ncbi.get_taxid_translator(node_tax)
+for  node in tree.traverse():
+    node_name=node.name
+    node.name="_".join(str(taxid2name[int(node_name)]).split(" "))
 tree.write(format=1,format_root_node=True)
 ```
+
+The output will be 
+```
+{6239: 'Caenorhabditis elegans', 96644: 'Mesorhabditis spiculigera', 135651: 'Caenorhabditis brenneri', 2018661: 'Diploscapter pachys', 2777116: 'Caenorhabditis auriculariae'}
+'((Caenorhabditis_brenneri:1,Caenorhabditis_auriculariae:1,Caenorhabditis_elegans:1)Caenorhabditis:1,Mesorhabditis_spiculigera:1,Diploscapter_pachys:1)Rhabditidae:1;'
+```
+
+You can change this python script to start with species name. See [here](https://etetoolkit.org/docs/latest/tutorial/tutorial_ncbitaxonomy.html) for details. 
