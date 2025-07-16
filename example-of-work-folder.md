@@ -112,9 +112,6 @@ nxf_sleep() {
 
 ## How to check the submitted slurm job?
 
-**Note**
-https://github.com/DessimozLab/FastOMA/wiki/_new
-
 
 The file `.command.run` (shown above) includes the slurm job script that were executed by nextflow. Note this part `#SBATCH -J nf-hog_rest_(25)`. 
 
@@ -149,7 +146,9 @@ Memory Efficiency: 16.78% of 12.00 GB
 here you can see whether this rootHOG went out of memory.
 
 
-
-
+**Note** 
+Due to the retry there might be a few `.command.run` file for specific step, to get all of them use find and xarg to find the correspondign folder 
+```
+``` 
 
 
