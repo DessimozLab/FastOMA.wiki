@@ -117,7 +117,7 @@ The file `.command.run` (shown above) includes the slurm job script that were ex
 You can use `sacct` to print all the submitted jobs (e.g. during past 2 days):
 
 ```
-$sacct --format=jobid%-15,jobname%40,partition%5octres%40,cputime,totalcpu,maxrss,submit,state%15,exitcode,elapsed --starttime now-2days
+$sacct --format=jobid%-15,jobname%40,partition%5octres%40,cputime,totalcpu,maxrss,ReqMem,submit,state%15,exitcode,elapsed --starttime now-2days
 
 45302815.batch                                     batch         00:11:24  11:13.133    689932K 2024-07-10T04:20:12       COMPLETED      0:0   00:11:24 
 45302815.extern                                   extern         00:11:24   00:00:00       932K 2024-07-10T04:20:12       COMPLETED      0:0   00:11:24 
@@ -149,3 +149,7 @@ here you can see whether this rootHOG went out of memory.
 Due to the retry there might be a few `.command.run` file for specific step, to get all of them use find and xarg to find the corresponding folders (mentioned on top of this page).  
 
 
+If you are interested in only one step you can put it with grep. Due to job name length limit, you need to put part of it. 
+``` $ sacct --format=jobid%-15,jobname%40,partition%5octres%40,cputime,totalcpu,maxrss,submit,state%15,exitcode,elapsed,ReqMem --starttime now-2days  | grep "nf-infer_roothogs_"
+```
+You could add your username with `-u`
