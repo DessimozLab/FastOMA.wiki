@@ -1,7 +1,6 @@
 You can check the output of each step in fastoma in the work folder. 
 
 
-
 ```
 find . -name .command.sh  | xargs grep "fastoma-infer-roothogs"
 ```
@@ -147,8 +146,6 @@ here you can see whether this rootHOG went out of memory.
 
 
 **Note** 
-Due to the retry there might be a few `.command.run` file for specific step, to get all of them use find and xarg to find the correspondign folder 
-```
-``` 
+Due to the retry there might be a few `.command.run` file for specific step, to get all of them use find and xarg to find the corresponding folders (mentioned on top of this page).  
 
 
