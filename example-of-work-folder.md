@@ -110,10 +110,12 @@ nxf_sleep() {
 }
 ```
 
-
+## How to check the submitted slurm job?
 
 **Note**
 https://github.com/DessimozLab/FastOMA/wiki/_new
+
+
 The file `.command.run` (shown above) includes the slurm job script that were executed by nextflow. Note this part `#SBATCH -J nf-hog_rest_(25)`. 
 
 You can use `sacct` to print all the submitted jobs (e.g. during past 2 days):
