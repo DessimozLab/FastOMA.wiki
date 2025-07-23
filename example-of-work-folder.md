@@ -1,4 +1,17 @@
+
+```
+[id/idd] process > check_input ()     [100%] 1 of 1 ✔
+[] process > omamer_run ()      [100%] 3 of 3 ✔
+[] process > infer_roothogs ()  [100%] 1 of 1 ✔
+[] process > batch_roothogs ()  [100%] 1 of 1 ✔
+[] process > hog_big ()         [100%] 1 of 1 ✔
+[] process > hog_rest ()        [100%] 2 of 2 ✔
+[] process > collect_subhogs () [100%] 1 of 1 ✔
+```
+Folder for the step `check_input` is `work/id/idd`. Note that there could be some retries. 
+
 You can check the output of each step in fastoma in the work folder. 
+
 
 
 ```
@@ -10,7 +23,6 @@ These are different steps of FastOMA:
 ```
 fastoma-check-input
 fastoma-batch-roothogs
-fastoma-infer-subhogs
 fastoma-infer-subhogs
 fastoma-collect-subhogs
 fastoma-helper 
