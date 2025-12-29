@@ -75,6 +75,23 @@ for internal_node_name in found_nodes:
         
 ```
 
+Then you can compare the last node  that has the gene and the next node. In HOG with gene you can get its subhog ID
+
+```
+hog_secleted=[]
+all_members=[]
+for hog in  hogs:
+    members = hog.get_members()
+    #print(len(members))
+    all_members.append(members)
+    for m in members:
+        if gene_id in m:
+            hog_secleted.append(hog)
+hog_secleted
+```
+This gives us the subhog ID of the gene at the level. 
+
+Then for the gene tree of the level without the gene, you can upload the gene tree on  beta.phylo.io  as extended NWK (NHX). On the right side, use selecte the leaf label ,D, as hogid. you can see what happens to the those genes from the same subHOG. Only 5 of genes per subHOG are represented in the gene tree. 
 
 
 
