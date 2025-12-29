@@ -1,4 +1,7 @@
-How to know the destination of my genes during HOG inference step:
+This instruction is high-level and for developing purposes of FastOMA. If you are interested in trying it out, please contact us by email or github issue and we would be happy to provide more in-depth, step-by-step instruction. 
+
+# How to know the destination of my genes during HOG inference step:
+
 
 Go to the relevant folder in `work` . Re-run this step using this where writing gene tree and MSA are activated. Nb. for big trees this could generate hundreds of files.
 ```
@@ -29,30 +32,47 @@ nodes_with_sac
 Then check the files created in the `rhog_HOGID`
 ```
 import os
-files= os.listdir(wdir+"/rhog_E0793066")
+found_nodes=[]
+files= os.listdir(wdir+"/rhog_E0793066_noon")
 print(len(files),files[:2])
 for i in nodes_with_sac_names:
     if i+".pickle" in files:
-        print(i)
+        found_nodes.append(i)
+print("FastOMA didn't complete HOG inference for the following internal nodes ")
+print([i for i in nodes_with_sac_names if i not in found_nodes])
+
+print("FastOMA completed HOG inference for the following internal nodes", found_nodes)
+
+
+
 ```
 
-Then read the pickle file. Here the internal node name is `4891`
+Then read the pickle file. Here the internal node name is `4891`. You can get the integer gene id, from the HOG fasta file. 
 
 ```
 import pickle
-input_pickle=wdir+"/rhog_E0793066/"+'4891.pickle'
-print(input_pickle)
-handle=open(input_pickle,'rb')
-hogs = pickle.load(handle)
-handle.close()
-member_secleted=[]
+
 gene_id= "2009000009"
-for hog in  hogs:
-    members = hog.get_members()
-    for m in members:
-        if gene_id in m:
-            member_secleted.append(hog)
-print(len(member_secleted))
+for internal_node_name in found_nodes:
+    input_pickle=wdir+"/rhog_E0793066_noon/"+internal_node_name+'.pickle' # 1294330
+    print(input_pickle)
+    handle=open(input_pickle,'rb')
+    hogs = pickle.load(handle)
+    handle.close()
+    member_secleted=[]
+    for hog in  hogs:
+        members = hog.get_members()
+        for m in members:
+            if gene_id in m:
+                member_secleted.append(hog)
+    #print(len(member_secleted))
+    if member_secleted:
+        print("For the node," +internal_node_name+', this HOG is found ', member_secleted, 'that include the gene of interest.')
+    else:
+        print("For the node," +internal_node_name+', no HOG found with the gene of interest')
+        
+
+        
 ```
 
 
