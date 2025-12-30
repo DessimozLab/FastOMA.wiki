@@ -93,6 +93,10 @@ This gives us the subhog ID of the gene at the level.
 
 Then for the gene tree of the level without the gene, you can upload the gene tree on  beta.phylo.io  as extended NWK (NHX). On the right side, use selecte the leaf label ,D, as hogid. you can see what happens to the those genes from the same subHOG. Only 5 of genes per subHOG are represented in the gene tree. 
 
-
+For specific HOG, you can check the list of representative genes in the gene trees
+```
+hog_secleted[0].get_representatives()
+[<Representative: ODQ59036||Wickerhamomyces_anomalus||2357000017 [3 elements; 3 species]>,
+```
 
 
