@@ -100,3 +100,23 @@ hog_secleted[0].get_representatives()
 ```
 
 
+
+# Run fastOMA per HOG
+
+After you finished a run, you may want the gene trees. You could get the fasta HOG you are interested in the FastOMA output
+```
+mkdir wdir;cd wdir 
+cp RootHOGsFasta/HOG0000001.fa.gz . 
+gunzip -k HOG0000001.fa.gz
+
+python fastoma/archive/fasta_HOG_id_convertor.py HOG0000001.fa  # check the dev branch
+
+mkdir hog_dir; cp HOG_0000001.fa hog_dir
+```
+Then run this
+
+```
+fastoma-infer-subhogs  --input-rhog-folder hog_dir   --species-tree ../species_tree_checked.nwk   --output-pickles pickle_hogs   --parallel    -vv   --msa-write  --gene-trees-write  > log 2>&1
+```
+
+
