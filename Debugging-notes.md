@@ -119,9 +119,8 @@ mkdir hog_dir; cp HOG_0000001.fa hog_dir
 ```
 Then run this
 
-
 ```
 fastoma-infer-subhogs  --input-rhog-folder hog_dir   --species-tree ../species_tree_checked.nwk   --output-pickles pickle_hogs   --parallel    -vv   --msa-write  --gene-trees-write  > log 2>&1
 ```
-
+Nb. due to nondeterministic behaviour of fastOMA, the output might be slightly different. 
 
