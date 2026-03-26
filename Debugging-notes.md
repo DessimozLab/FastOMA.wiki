@@ -111,9 +111,9 @@ mkdir wdir;cd wdir
 cp RootHOGsFasta/HOG0000001.fa.gz . 
 gunzip -k HOG0000001.fa.gz
 ```
-Get this [python code](https://github.com/DessimozLab/FastOMA/blob/dev/archive/analysis/fasta_recid_convertor.py)
+Get this [python code](https://github.com/DessimozLab/FastOMA/blob/dev/archive/analysis/fasta_recid_convertor.py) to convert the fasta record ids:
 ```
-python fastoma/archive/fasta_HOG_id_convertor.py HOG0000001.fa  # check the dev branch
+python fastoma/archive/fasta_HOG_id_convertor.py HOG0000001.fa  # in the dev branch
 
 mkdir hog_dir; cp HOG_0000001.fa hog_dir
 ```
